@@ -110,6 +110,13 @@ class TestSerbianTransliterationFromLatinToCyrillic(unittest.TestCase):
         self.assertEqual(transliterated_serbian_alphabet, serbian_alphabet_cyrillic)
 
 
+    def test_uppercase_digraphs(self):
+        for lang_code in ('sr', 'rs'):
+            with self.subTest(lang_code=lang_code):
+                result = cyrtranslit.to_cyrillic('LJUBLJANA NJUJORK DŽEK', lang_code)
+                self.assertEqual(result, 'ЉУБЉАНА ЊУЈОРК ЏЕК')
+
+
     def test_special_characters(self):
         ''' Special characters should remain the same.
         '''
