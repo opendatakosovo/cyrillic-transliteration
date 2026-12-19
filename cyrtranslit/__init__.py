@@ -110,6 +110,9 @@ def to_cyrillic(string_to_transliterate, lang_code='sr', preserve_accents=False)
             c_plus_1 = u''
             if index != length_of_string_to_transliterate - 1:
                 c_plus_1 = string_to_transliterate[index + 1]
+                # Match Serbian LJ, NJ and DŽ using the existing Lj, Nj and Dž mappings.
+                if c in u'LND' and lang_code.lower() in ('sr', 'rs'):
+                    c_plus_1 = c_plus_1.lower()
 
             c_plus_2 = u''
             if index + 2 <= length_of_string_to_transliterate - 1:
